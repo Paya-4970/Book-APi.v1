@@ -4,18 +4,20 @@ import (
 	"log"
 
 	"github.com/gin-gonic/gin"
-	"github.com/labstack/echo/v4"
-	"github.com/paya-4970/Book-APi/config"
+
+	"github.com/paya-4970/Book-APi/configs"
+	"github.com/paya-4970/Book-APi/internal/app"
 	"github.com/paya-4970/Book-APi/internal/database"
 	"github.com/paya-4970/Book-APi/internal/routers"
 )
 
 func main() {
 	cfg := config.LoadConfig()
-	database.InitDB(cfg)
+	db := database.InitDB(cfg)
 
+	a := app.InitApp(db)
 	e := gin.Default()
-	routers.InitRouter(e)
+	routers.InitRouter(e, a)
 
-	log.Fatal(e.RUN(":" + cfg.AppPort))
+	log.Fatal(e.Run(":" + cfg.AppPort))
 }

@@ -4,7 +4,7 @@ import (
 	"log"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
-	"github.com/paya-4970/Book-APi/config"
+	"github.com/paya-4970/Book-APi/configs"
 	"github.com/paya-4970/Book-APi/internal/models"
 )
 
@@ -17,10 +17,10 @@ func InitDB(cfg config.Config) *gorm.DB {
 		log.Fatalf("cannot connect to database: %v", err)
 	}
 	// AutoMigrate مدل‌ها
-	// if err := DB.AutoMigrate(
-	// 	&models.Profile{},
-	// ); err != nil {
-	// 	log.Fatalf("auto migrate failed: %v", err)
-	// }
+	if err := DB.AutoMigrate(
+		&models.User{},
+	); err != nil {
+		log.Fatalf("auto migrate failed: %v", err)
+	}
 	return DB
 }

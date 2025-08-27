@@ -1,16 +1,14 @@
 package routers
 
 import (
-	"html/template"
-	"io"
-	"net/http"
-
 	"github.com/gin-gonic/gin"
-
-	"github.com/paya-4970/Book-APi/internal/handlers"
+	"github.com/paya-4970/Book-APi/internal/app"
 )
 
 
-func InitRouter(e *gin.Engine) {
-	
+func InitRouter(e *gin.Engine, a *app.App) {
+	v1 := e.Group("/user")
+	{
+		v1.GET("/get/:id",a.UserHandlers.Get)
+	}
 }
