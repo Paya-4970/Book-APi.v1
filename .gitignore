@@ -38,6 +38,7 @@ Thumbs.db
 .env
 .env.local
 .env.*
+./.env
 
 # Temporary files
 tmp/

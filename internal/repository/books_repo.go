@@ -56,7 +56,7 @@ func (r *booksRepository) List() ([]models.Book, error) {
 
 func (b *booksRepository) FindByCategory(category uint) ([]models.Book, error) {
 	var books []models.Book
-	if err := b.db.Preload("Category").Where("category_id = ?", category).Find(&books).Error; err != nil {
+	if err := b.db.Where("category_id = ?", category).Find(&books).Error; err != nil {
 		return nil, err
 	}
 	return books, nil
