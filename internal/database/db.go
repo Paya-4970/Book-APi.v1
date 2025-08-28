@@ -20,6 +20,8 @@ func InitDB(cfg config.Config) *gorm.DB {
 	if err := DB.AutoMigrate(
 		&models.User{},
 		&models.Plan{},
+		&models.Category{},
+		&models.Book{},
 	); err != nil {
 		log.Fatalf("auto migrate failed: %v", err)
 	}
