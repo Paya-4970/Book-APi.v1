@@ -1,6 +1,8 @@
 package services
 
 import (
+	"errors"
+
 	"github.com/paya-4970/Book-APi/internal/models"
 	"github.com/paya-4970/Book-APi/internal/repository"
 )
@@ -18,9 +20,9 @@ type BookServiceSearch interface {
 }
 
 type BookServiceWrite interface {
-	Create(book *models.Book) error
-	Update(book *models.Book) error
-	Delete(id uint) error
+	CreateBook(book *models.Book) error
+	UpdateBook(book *models.Book) error
+	DeleteBook(id uint) error
 }
 
 type BookService interface {
@@ -53,14 +55,20 @@ func (s *booksService) SearchByTitle(title string) (*models.Book, error) {
     return s.repo.FindByTitle(title)
 }
 
-func (s *booksService) Create(book *models.Book) error {
+func (s *booksService) CreateBook(book *models.Book) error {
+	books, _ := s.repo.List()
+	for _,v := range books {
+		if book.Title == v.Title {
+			return errors.New("this title is already existed")
+		}
+	}
     return s.repo.Create(book)
 }
 
-func (s *booksService) Update(book *models.Book) error {
+func (s *booksService) UpdateBook(book *models.Book) error {
     return s.repo.Update(book)
 }
 
-func (s *booksService) Delete(id uint) error {
+func (s *booksService) DeleteBook(id uint) error {
     return s.repo.Delete(id)
 }

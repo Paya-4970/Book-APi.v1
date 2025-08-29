@@ -31,7 +31,7 @@ func (u *userRepository) FindByID(id uint) (*models.User, error) {
 
 func (u *userRepository) List() ([]models.User, error) {
 	var users []models.User
-	if err := u.db.Find(&users).Error; err != nil {
+	if err := u.db.Preload("Plan").Find(&users).Error; err != nil {
 		return nil, err
 	}
 	return users, nil
