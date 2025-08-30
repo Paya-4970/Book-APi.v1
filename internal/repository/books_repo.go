@@ -13,7 +13,7 @@ type BooksRepoRead interface {
 }
 
 type BooksRepoSearch interface {
-	// FindByAuthor(author *models.Author) ([]models.Book, error)
+	FindByAuthor(authorName string) ([]models.Book, error)
 	FindByCategory(category uint) ([]models.Book, error)
 	FindByTitle(title string) (*models.Book, error)
 }
@@ -48,7 +48,19 @@ func (b *booksRepository) FindByID(id uint) (*models.Book, error) {
 
 func (r *booksRepository) List() ([]models.Book, error) {
 	var books []models.Book
-	if err := r.db.Find(&books).Error; err != nil {
+	if err := r.db.Preload("Author").Find(&books).Error; err != nil {
+		return nil, err
+	}
+	return books, nil
+}
+
+func (b *booksRepository) FindByAuthor(authorName string) ([]models.Book, error) {
+	var books []models.Book
+	var author models.Author
+	if err := b.db.Where("name = ?", authorName).First(&author).Error; err != nil {
+		return nil, err
+	}
+	if err := b.db.Preload("Author").Where("author_id = ?", author.ID).Find(&books).Error; err != nil {
 		return nil, err
 	}
 	return books, nil

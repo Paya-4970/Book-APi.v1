@@ -40,6 +40,23 @@ func (b *BooksHandlers) List(c *gin.Context) {
 	c.JSON(200, books)
 }
 
+func (b *BooksHandlers) GetByAuthor(c *gin.Context) {
+	name := c.Param("name")
+	if name == "" {
+		c.JSON(http.StatusBadGateway, gin.H{"error":"name could not be empty"})
+		return
+	}
+	books, err := b.service.SeachByAuthor(name)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	if len(books) <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"message":"there is no author with this name"})
+	}
+	c.JSON(200, books)
+}
+
 func (b *BooksHandlers) GetByCat(c *gin.Context) {
 	category, err := strconv.Atoi(c.Param("cat"))
 	if err != nil || category <= 0 {

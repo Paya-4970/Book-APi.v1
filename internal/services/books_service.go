@@ -14,7 +14,7 @@ type BookServiceRead interface {
 }
 
 type BookServiceSearch interface {
-	// SeachByAuthor
+	SeachByAuthor(authorName string) ([]models.Book, error)
 	SearchByCategory(categoryID uint) ([]models.Book, error)
 	SearchByTitle(title string) (*models.Book, error)
 }
@@ -45,6 +45,10 @@ func (b *booksService) GetByID(id uint) (*models.Book, error) {
 
 func (b *booksService) List() ([]models.Book, error) {
 	return b.repo.List()
+}
+
+func (s *booksService) SeachByAuthor(authorName string) ([]models.Book, error) {
+	return s.repo.FindByAuthor(authorName)
 }
 
 func (s *booksService) SearchByCategory(categoryID uint) ([]models.Book, error) {

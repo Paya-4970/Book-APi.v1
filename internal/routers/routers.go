@@ -28,6 +28,7 @@ func InitRouter(e *gin.Engine, a *app.App) {
 		v3.GET("/get/:id", a.BooksHandlers.Get)
 		v3.GET("/list", a.BooksHandlers.List)
 		v3.GET("/get/category/:cat", a.BooksHandlers.GetByCat)
+		v3.GET("/get/author/:name", a.BooksHandlers.GetByAuthor)
 		v3.GET("/get/title/:title", a.BooksHandlers.GetByTitle)
 		v3.PATCH("/update/:id", a.BooksHandlers.Update)
 		v3.POST("/create", a.BooksHandlers.Create)
