@@ -34,4 +34,8 @@ func InitRouter(e *gin.Engine, a *app.App) {
 		v3.POST("/create", a.BooksHandlers.Create)
 		v3.DELETE("/delete/:id", a.BooksHandlers.Delete)
 	}
+	v4 := e.Group("/author")
+	{
+		v4.GET("/list", a.AuthorsHandlers.List)
+	}
 }

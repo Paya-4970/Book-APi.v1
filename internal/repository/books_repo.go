@@ -40,7 +40,7 @@ func NewBookRepo(db *gorm.DB) BooksRepository {
 
 func (b *booksRepository) FindByID(id uint) (*models.Book, error) {
 	var book models.Book
-	if err := b.db.First(&book, id).Error; err != nil {
+	if err := b.db.Preload("Author").First(&book, id).Error; err != nil {
 		return nil, err
 	}
 	return &book, nil
@@ -68,7 +68,7 @@ func (b *booksRepository) FindByAuthor(authorName string) ([]models.Book, error)
 
 func (b *booksRepository) FindByCategory(category uint) ([]models.Book, error) {
 	var books []models.Book
-	if err := b.db.Where("category_id = ?", category).Find(&books).Error; err != nil {
+	if err := b.db.Preload("Author").Where("category_id = ?", category).Find(&books).Error; err != nil {
 		return nil, err
 	}
 	return books, nil
@@ -76,7 +76,7 @@ func (b *booksRepository) FindByCategory(category uint) ([]models.Book, error) {
 
 func (r *booksRepository) FindByTitle(title string) (*models.Book, error) {
 	var book models.Book
-	if err := r.db.Where("title = ?", title).First(&book).Error; err != nil {
+	if err := r.db.Preload("Author").Where("title = ?", title).First(&book).Error; err != nil {
 		return nil, err
 	}
 	return &book, nil
