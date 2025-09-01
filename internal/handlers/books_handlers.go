@@ -1,7 +1,9 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
+	"path/filepath"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
@@ -43,7 +45,7 @@ func (b *BooksHandlers) List(c *gin.Context) {
 func (b *BooksHandlers) GetByAuthor(c *gin.Context) {
 	name := c.Param("name")
 	if name == "" {
-		c.JSON(http.StatusBadGateway, gin.H{"error":"name could not be empty"})
+		c.JSON(http.StatusBadGateway, gin.H{"error": "name could not be empty"})
 		return
 	}
 	books, err := b.service.SeachByAuthor(name)
@@ -52,7 +54,7 @@ func (b *BooksHandlers) GetByAuthor(c *gin.Context) {
 		return
 	}
 	if len(books) <= 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"message":"there is no author with this name"})
+		c.JSON(http.StatusBadRequest, gin.H{"message": "there is no author with this name"})
 	}
 	c.JSON(200, books)
 }
@@ -91,14 +93,50 @@ func (b *BooksHandlers) GetByTitle(c *gin.Context) {
 
 func (b *BooksHandlers) Create(c *gin.Context) {
 	var book models.Book
-	if err := c.ShouldBindJSON(&book); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+
+	book.Title = c.PostForm("title")
+	book.Summary = c.PostForm("summary")
+	authorID, err := strconv.ParseUint(c.PostForm("author_id"), 10, 32)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid author_id"})
 		return
 	}
+	book.AuthorID = uint(authorID)
+
+	pages, err := strconv.ParseUint(c.PostForm("pages"), 10, 32)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid pages"})
+		return
+	}
+	book.Pages = uint(pages)
+
+	categoryID, err := strconv.ParseUint(c.PostForm("category_id"), 10, 32)
+	if err != nil {
+		book.CategoryID = 0 
+	} else {
+		book.CategoryID = uint(categoryID)
+	}
+
+	file, err := c.FormFile("image")
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "image is required"})
+		return
+	}
+
+	filename := filepath.Base(file.Filename)
+	savePath := filepath.Join("uploads/images", filename)
+	if err := c.SaveUploadedFile(file, savePath); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to save image"})
+		return
+	}
+
+	book.ImageURL = fmt.Sprintf("http://localhost:8080/images/%s", filename)
+
 	if err := b.service.CreateBook(&book); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+
 	c.JSON(http.StatusCreated, book)
 }
 

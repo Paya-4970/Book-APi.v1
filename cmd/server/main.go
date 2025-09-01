@@ -17,6 +17,7 @@ func main() {
 
 	a := app.InitApp(db)
 	e := gin.Default()
+	e.Static("/images", "./uploads/images")
 	routers.InitRouter(e, a)
 
 	log.Fatal(e.Run(":" + cfg.AppPort))
