@@ -14,7 +14,6 @@ type Book struct {
 }
 
 
-
 type Category struct {
 	gorm.Model
 	Title string `json:"title" gorm:"not null"`

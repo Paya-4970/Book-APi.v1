@@ -8,6 +8,8 @@ import (
 type UserRepository interface {
 	FindByID(id uint) (*models.User, error)
 	List() ([]models.User, error)
+	Register(user *models.User) error
+	Login(phone string) (*models.User, error)
 	Create(user *models.User) error
 	Update(user *models.User) error
 	Delete(id uint) error
@@ -20,6 +22,18 @@ type userRepository struct {
 func NewUserRepo(db *gorm.DB) UserRepository {
 	return &userRepository{db:db}
 }
+
+func (u *userRepository) Login(phone string) (*models.User, error) {
+	var user models.User
+	if err := u.db.Where("phone = ?", phone).First(&user).Error; err != nil {
+		return nil, err
+	}
+	return &user, nil
+}
+
+func (u *userRepository) Register(user *models.User) error {
+	return u.db.Create(user).Error
+} 
 
 func (u *userRepository) FindByID(id uint) (*models.User, error) {
 	var user models.User

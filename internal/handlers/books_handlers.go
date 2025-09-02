@@ -98,7 +98,7 @@ func (b *BooksHandlers) Create(c *gin.Context) {
 	book.Summary = c.PostForm("summary")
 	authorID, err := strconv.ParseUint(c.PostForm("author_id"), 10, 32)
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid author_id"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid author id"})
 		return
 	}
 	book.AuthorID = uint(authorID)

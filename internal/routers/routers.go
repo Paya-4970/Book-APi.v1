@@ -14,6 +14,8 @@ func InitRouter(e *gin.Engine, a *app.App) {
 		v1.POST("/create", a.UserHandlers.Create)
 		v1.PATCH("/update/:id", a.UserHandlers.Update)
 		v1.DELETE("/delete/:id", a.UserHandlers.Delete)
+		v1.POST("/register", a.UserHandlers.Register)
+		v1.POST("/login", a.UserHandlers.Login)
 	}
 	v2 := e.Group("/plan")
 	{

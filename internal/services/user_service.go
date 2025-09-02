@@ -8,6 +8,8 @@ import (
 type UserService interface {
     GetUser(id uint) (*models.User, error)
     ListUsers() ([]models.User, error)
+    RegisterUser(user *models.User) error
+    LoginUser(phone string) (*models.User, error)
     CreateUser(user *models.User) error
     UpdateUser(user *models.User) error
     DeleteUser(id uint) error
@@ -19,6 +21,14 @@ type userService struct {
 
 func NewUserService(repo repository.UserRepository) UserService {
     return &userService{repo:repo}
+}
+
+func (u *userService) LoginUser(phone string) (*models.User, error) {
+    return u.repo.Login(phone)
+}
+
+func (u *userService) RegisterUser(user *models.User) error {
+    return u.repo.Register(user)
 }
 
 func (u *userService) GetUser(id uint) (*models.User, error) {
